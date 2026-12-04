@@ -76,7 +76,9 @@ object AiTasks {
 4. 不得编造排名、平均分、题目难度、知识点得分，也不得自行换算或修改分数。
 5. 建议要具体到学科与可执行动作，避免空泛鼓励。
 6. 语气平实、克制，不夸张、不承诺提分。
-7. 只输出一个 JSON 对象，不要输出 Markdown 代码块或多余解释。"""
+7. 只输出一个 JSON 对象，不要输出 Markdown 代码块或多余解释。
+8. 禁止把分数变化换一种说法再讲一遍。每条建议必须写清 做什么 怎么做 多久做一次 怎么判断有效。
+9. 没有题目或知识点数据时 仍然要给出该学科通用但具体的训练方法 不得只说继续努力 也不得断言具体知识点没掌握。"""
 
     val REPORT_SCHEMA = """请严格按以下 JSON 结构输出：
 {
@@ -97,7 +99,9 @@ object AiTasks {
         sb.appendLine("【本次考试】")
         sb.appendLine("名称：${exam.title}；类型：${exam.type}；日期：${ScoreEngine.fmtScore(exam.date.toDouble())}")
         sb.appendLine("总分：${ScoreEngine.fmtScore(exam.rawTotal)} / ${ScoreEngine.fmtScore(exam.fullTotal)}，得分率 ${ScoreEngine.fmtRate(exam.rate)}")
+        val stats = com.aven.app.core.calc.ScoreEngine.subjectStats(listOf(exam))
         exam.subjects.forEach {
+            val st = stats.firstOrNull { s -> s.subject == it.subject }
             sb.appendLine(
                 "- ${it.subject}：${ScoreEngine.fmtScore(it.raw)}/${ScoreEngine.fmtScore(it.full)}" +
                     "（得分率 ${ScoreEngine.fmtRate(it.rate)}）" +
@@ -105,6 +109,8 @@ object AiTasks {
                     (it.rank?.let { r -> "，名次 $r" } ?: "") +
                     (it.total?.let { t -> "/$t" } ?: "")
             )
+            AdviceLibrary.forSubject(it.subject, it.rate, st?.deltaPp ?: 0.0, st?.volatilityPp ?: 0.0)
+                .forEach { tip -> sb.appendLine("  可选做法 $tip") }
         }
         sb.appendLine("【与上一场比较】")
         if (compare.hasComparison) {
