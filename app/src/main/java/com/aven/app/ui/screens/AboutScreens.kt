@@ -1,6 +1,7 @@
 package com.aven.app.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +21,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -121,20 +124,20 @@ fun AboutScreen(onBack: () -> Unit, onOpen: (Route) -> Unit) {
             item {
                 val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
                 BoxCard(insidePadding = 0.dp) {
-                    EntryRow(MiuixIcons.Send, "🛰️ M_qk1127", "点击复制", c.blue, onClick = {
+                    ContactRow(Social.WECHAT, "微信", "M_qk1127", c.positive) {
                         clipboard.setText(androidx.compose.ui.text.AnnotatedString("M_qk1127"))
                         com.aven.app.ui.AppState.say("已复制")
-                    })
+                    }
                     Divider(startPadding = 64.dp)
-                    EntryRow(MiuixIcons.Messages, "🐧 1908976218", "点击复制", c.positive, onClick = {
+                    ContactRow(Social.QQ, "QQ", "1908976218", c.blue) {
                         clipboard.setText(androidx.compose.ui.text.AnnotatedString("1908976218"))
                         com.aven.app.ui.AppState.say("已复制")
-                    })
+                    }
                     Divider(startPadding = 64.dp)
-                    EntryRow(MiuixIcons.Share, "dy Ence11", "点击复制", c.violet, onClick = {
+                    ContactRow(Social.DOUYIN, "抖音", "Ence11", c.violet) {
                         clipboard.setText(androidx.compose.ui.text.AnnotatedString("Ence11"))
                         com.aven.app.ui.AppState.say("已复制")
-                    })
+                    }
                 }
             }
 
@@ -382,6 +385,61 @@ fun AboutTermsScreen(onBack: () -> Unit) {
                 )
             }
         }
+    }
+}
+
+enum class Social { WECHAT, QQ, DOUYIN }
+
+@Composable
+private fun SocialGlyph(kind: Social, tint: androidx.compose.ui.graphics.Color, modifier: Modifier = Modifier) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val stroke = androidx.compose.ui.graphics.drawscope.Stroke(
+            width = 1.8.dp.toPx(),
+            cap = androidx.compose.ui.graphics.StrokeCap.Round,
+        )
+        when (kind) {
+            Social.WECHAT -> {
+                drawOval(tint, topLeft = Offset(w * 0.05f, h * 0.14f), size = Size(w * 0.6f, h * 0.48f), style = stroke)
+                drawOval(tint, topLeft = Offset(w * 0.35f, h * 0.4f), size = Size(w * 0.6f, h * 0.46f), style = stroke)
+                drawCircle(tint, 1.2.dp.toPx(), Offset(w * 0.26f, h * 0.36f))
+                drawCircle(tint, 1.2.dp.toPx(), Offset(w * 0.64f, h * 0.6f))
+            }
+            Social.QQ -> {
+                drawCircle(tint, w * 0.3f, Offset(w * 0.48f, h * 0.45f), style = stroke)
+                drawLine(tint, Offset(w * 0.62f, h * 0.66f), Offset(w * 0.74f, h * 0.84f), 2.dp.toPx(), androidx.compose.ui.graphics.StrokeCap.Round)
+                drawCircle(tint, 1.3.dp.toPx(), Offset(w * 0.4f, h * 0.41f))
+                drawCircle(tint, 1.3.dp.toPx(), Offset(w * 0.57f, h * 0.41f))
+            }
+            Social.DOUYIN -> {
+                drawLine(tint, Offset(w * 0.42f, h * 0.26f), Offset(w * 0.42f, h * 0.7f), 2.dp.toPx(), androidx.compose.ui.graphics.StrokeCap.Round)
+                drawLine(tint, Offset(w * 0.42f, h * 0.26f), Offset(w * 0.66f, h * 0.18f), 2.dp.toPx(), androidx.compose.ui.graphics.StrokeCap.Round)
+                drawLine(tint, Offset(w * 0.66f, h * 0.18f), Offset(w * 0.66f, h * 0.38f), 2.dp.toPx(), androidx.compose.ui.graphics.StrokeCap.Round)
+                drawCircle(tint, w * 0.11f, Offset(w * 0.32f, h * 0.72f), style = stroke)
+                drawLine(tint.copy(alpha = 0.45f), Offset(w * 0.52f, h * 0.28f), Offset(w * 0.52f, h * 0.72f), 1.4.dp.toPx())
+            }
+        }
+    }
+}
+
+@Composable
+private fun ContactRow(kind: Social, label: String, account: String, tint: androidx.compose.ui.graphics.Color, onClick: () -> Unit) {
+    val c = LocalAven.current
+    androidx.compose.foundation.layout.Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier.size(36.dp).clip(RoundedCornerShape(12.dp)).background(tint.copy(alpha = 0.12f)),
+            contentAlignment = Alignment.Center,
+        ) { SocialGlyph(kind, tint, Modifier.size(20.dp)) }
+        Spacer(Modifier.width(12.dp))
+        Text(label, fontSize = 14.sp, color = c.ink, modifier = Modifier.weight(1f))
+        Text(account, fontSize = 11.5.sp, color = c.secondary)
     }
 }
 
