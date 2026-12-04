@@ -15,8 +15,8 @@ android {
         applicationId = "com.aven.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = 12
-        versionName = "1.1.1"
+        versionCode = 14
+        versionName = "1.1.3"
         ndk { abiFilters += listOf("arm64-v8a") }
         resourceConfigurations += listOf("zh", "en")
     }
