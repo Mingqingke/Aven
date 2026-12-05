@@ -1,18 +1,18 @@
 {
   "packageName": "com.aven.app",
-  "versionName": "1.3.0",
-  "versionCode": 31,
+  "versionName": "1.3.1",
+  "versionCode": 32,
   "releaseDate": "2026-12-04",
   "changelog": [
+    "修复图片被误判为失效 导致全部识别失败",
     "设置新增崩溃日志 可查看并复制上次闪退记录",
-    "上传前校验图片 失效不再进入识别",
-    "联系作者支持跳转微信 QQ 抖音"
+    "同一张成绩单多张截图合并为一场"
   ],
   "apkSize": 49455243,
   "downloadUrls": [
-    "https://github.com/Mingqingke/Aven/releases/download/v1.3.0/Aven-v1.3.0.apk"
+    "https://github.com/Mingqingke/Aven/releases/download/v1.3.1/Aven-v1.3.1.apk"
   ],
-  "sha256": "be2daacba6b31b1f9cfb70b53c20210c02b20582d20796ff86216c236573f438",
+  "sha256": "2f7a9ce0c50e1cbe606298568cc70cafd68d249e24faf24f3e472345b334f154",
   "signingCertificateSha256": "454cb336602bdc2ff2face5303623f3754e852129246f215ea1cea0c825fef87",
   "minSdkVersion": 33,
   "releaseChannel": "stable",
