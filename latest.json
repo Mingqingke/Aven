@@ -1,18 +1,18 @@
 {
   "packageName": "com.aven.app",
-  "versionName": "1.2.7",
-  "versionCode": 28,
+  "versionName": "1.2.8",
+  "versionCode": 29,
   "releaseDate": "2026-12-04",
   "changelog": [
-    "修复升级后启动闪退 旧数据库自动重建不再要求清数据",
-    "同一张成绩单多张截图合并为一场",
-    "重复成绩不再入库"
+    "联系作者支持直接跳转微信 QQ 抖音",
+    "数据库改为保留数据迁移 升级不再清空记录",
+    "同一张成绩单多张截图合并为一场"
   ],
   "apkSize": 49422475,
   "downloadUrls": [
-    "https://github.com/Mingqingke/Aven/releases/download/v1.2.7/Aven-v1.2.7.apk"
+    "https://github.com/Mingqingke/Aven/releases/download/v1.2.8/Aven-v1.2.8.apk"
   ],
-  "sha256": "b2dc5b99a08c56a0d7809052fa6ea1c4dcabd98d0c4ff08b45a2a53839ae55ca",
+  "sha256": "27c0fe85a53c857fa604e4a9dce0f83333aabe7d5ed8826bddbc21f950c9b5ab",
   "signingCertificateSha256": "454cb336602bdc2ff2face5303623f3754e852129246f215ea1cea0c825fef87",
   "minSdkVersion": 33,
   "releaseChannel": "stable",
