@@ -1,18 +1,18 @@
 {
   "packageName": "com.aven.app",
-  "versionName": "1.2.8",
-  "versionCode": 29,
+  "versionName": "1.2.9",
+  "versionCode": 30,
   "releaseDate": "2026-12-04",
   "changelog": [
-    "联系作者支持直接跳转微信 QQ 抖音",
-    "数据库改为保留数据迁移 升级不再清空记录",
-    "同一张成绩单多张截图合并为一场"
+    "修复上传后闪退与再次打开崩溃",
+    "图片失效时不再中断识别",
+    "联系作者支持跳转微信 QQ 抖音"
   ],
   "apkSize": 49422475,
   "downloadUrls": [
-    "https://github.com/Mingqingke/Aven/releases/download/v1.2.8/Aven-v1.2.8.apk"
+    "https://github.com/Mingqingke/Aven/releases/download/v1.2.9/Aven-v1.2.9.apk"
   ],
-  "sha256": "27c0fe85a53c857fa604e4a9dce0f83333aabe7d5ed8826bddbc21f950c9b5ab",
+  "sha256": "f40175f4d86f07e2255ea104fb77c7ce264a860fcb5866ac1198af6a267b7b43",
   "signingCertificateSha256": "454cb336602bdc2ff2face5303623f3754e852129246f215ea1cea0c825fef87",
   "minSdkVersion": 33,
   "releaseChannel": "stable",
