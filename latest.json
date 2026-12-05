@@ -1,18 +1,18 @@
 {
   "packageName": "com.aven.app",
-  "versionName": "1.2.6",
-  "versionCode": 27,
+  "versionName": "1.2.7",
+  "versionCode": 28,
   "releaseDate": "2026-12-04",
   "changelog": [
-    "修复启动闪退",
+    "修复升级后启动闪退 旧数据库自动重建不再要求清数据",
     "同一张成绩单多张截图合并为一场",
     "重复成绩不再入库"
   ],
   "apkSize": 49422475,
   "downloadUrls": [
-    "https://github.com/Mingqingke/Aven/releases/download/v1.2.6/Aven-v1.2.6.apk"
+    "https://github.com/Mingqingke/Aven/releases/download/v1.2.7/Aven-v1.2.7.apk"
   ],
-  "sha256": "f3bb765324df0e1688f6937b5dac24a7e8c025342815e907ddf7ff45777a480f",
+  "sha256": "b2dc5b99a08c56a0d7809052fa6ea1c4dcabd98d0c4ff08b45a2a53839ae55ca",
   "signingCertificateSha256": "454cb336602bdc2ff2face5303623f3754e852129246f215ea1cea0c825fef87",
   "minSdkVersion": 33,
   "releaseChannel": "stable",
